@@ -35,8 +35,13 @@ end
 
 # k1 = f(u),  k2 = f(u + h k1/2),  u_{n+1} = u + h k2   (use state_derivative)
 function advance(::ExplicitMidpoint, r, v, h, μ)
-    # TODO
-    error("ExplicitMidpoint not implemented yet")
+    k1 = state_derivative(r, v, μ)
+    r_mid = r .+ h/2 * k1[SVector(1,2)]
+    v_mid = v .+ h/2 * k1[SVector(3,4)]
+    k2 = state_derivative(r_mid, v_mid, μ)
+    r_new = r .+ h * k2[SVector(1,2)]
+    v_new = v .+ h * k2[SVector(3,4)]
+    return r_new, v_new
 end
 
 # half kick, drift, half kick

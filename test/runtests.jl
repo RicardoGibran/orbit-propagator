@@ -18,16 +18,16 @@ using ComputationalOrbitalDynamics
          @test r0 ≈ SVector(1.0, 0.0) && v0 ≈ SVector(0.0, 1.0)
     end
 
-    # @testset "diagnostics" begin
-    #     r0, v0 = SVector(1.0, 0.0), SVector(0.0, 1.0)
-    #     @test energy(r0, v0, 1.0) ≈ -0.5
-    #     @test angular_momentum(r0, v0) ≈ 1.0
-    #     @test eccentricity(r0, v0, 1.0) ≈ 0.0 atol=1e-14
-    # end
+    @testset "diagnostics" begin
+         r0, v0 = SVector(1.0, 0.0), SVector(0.0, 1.0)
+         @test energy(r0, v0, 1.0) ≈ -0.5
+         @test angular_momentum(r0, v0) ≈ 1.0
+         @test eccentricity(r0, v0, 1.0) ≈ 0.0 atol=1e-14
+    end
 
-    # @testset "Forward Euler one step" begin
-    #     r1, v1 = advance(ForwardEuler(), SVector(1.0, 0.0), SVector(0.0, 1.0), 0.1, 1.0)
-    #     @test r1 ≈ SVector(1.0, 0.1)
-    #     @test v1 ≈ SVector(-0.1, 1.0)
-    # end
+    @testset "Forward Euler one step" begin
+         r1, v1 = advance(ForwardEuler(), SVector(1.0, 0.0), SVector(0.0, 1.0), 0.1, 1.0)
+         @test r1 ≈ SVector(1.0, 0.1)
+         @test v1 ≈ SVector(-0.1, 1.0)
+    end
 end
