@@ -8,7 +8,7 @@ using LinearAlgebra
 Specific mechanical energy E = |v|²/2 - μ/|r|.
 """
 function energy(r, v, μ)
-    E = norm(v)^2 / 2 - μ / norm(r)
+    E = dot(v,v) / 2 - μ / norm(r)
     return E
 end
 
@@ -30,7 +30,7 @@ end
 e = ((|v|² - μ/|r|) r - (r·v) v) / μ. Avoids cancellation near e = 0.
 """
 function eccentricity_vector(r, v, μ)
-    e = ((norm(v)^2 - μ/norm(r)) * r - dot(r, v) * v) / μ
+    e = ((dot(v,v) - μ/norm(r)) * r - dot(r, v) * v) / μ
     return e
 end
 

@@ -52,6 +52,23 @@ end
 
 # classical 4-stage Runge–Kutta on u = (r, v)
 function advance(::RK4, r, v, h, μ)
-    # TODO
-    error("RK4 not implemented yet")
+    k1 = state_derivative(r, v, μ)
+    r_1 = r .+ h/2 * k1[SVector(1,2)]
+    v_1 = v .+ h/2 * k1[SVector(3,4)]
+
+    k2 = state_derivative(r_1, v_1, μ)
+    r_2 = r .+ h/2 * k2[SVector(1,2)]
+    v_2 = v .+ h/2 * k2[SVector(3,4)]
+
+    k3 = state_derivative(r_2, v_2, μ)
+    r_3 = r .+ h * k3[SVector(1,2)]
+    v_3 = v .+ h * k3[SVector(3,4)]
+
+    k4 = state_derivative(r_3, v_3, μ)
+    r_new = r .+ h/6 * (k1[SVector(1,2)] + 2 * (k2[SVector(1,2)] + 
+            k3[SVector(1,2)]) + k4[SVector(1,2)])
+    v_new = v .+ h/6 * (k1[SVector(3,4)] + 2 * (k2[SVector(3,4)] + 
+            k3[SVector(3,4)]) + k4[SVector(3,4)])
+
+    return r_new, v_new
 end
