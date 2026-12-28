@@ -1,7 +1,5 @@
 # Conserved quantities and errors
 
-using LinearAlgebra
-
 """
     energy(r, v, μ)
 
