@@ -46,8 +46,10 @@ end
 
 # half kick, drift, half kick
 function advance(::VelocityVerlet, r, v, h, μ)
-    # TODO
-    error("VelocityVerlet not implemented yet")
+    v_kick = v + h/2 * acceleration(r, μ)
+    r_new = r + h * v_kick
+    v_new = v_kick + h/2 * acceleration(r_new, μ)
+    return r_new, v_new
 end
 
 # classical 4-stage Runge–Kutta on u = (r, v)
