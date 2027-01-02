@@ -1,5 +1,6 @@
 using ComputationalOrbitalDynamics
 using CairoMakie
+using LinearAlgebra
 
 # Each method will be ran for ten periods. We will analyze the
 # orbit, looking at orbital expansion/decay, distortion, numerical 
@@ -27,6 +28,22 @@ for (method, (row, col)) in zip(methods, positions)
     lines!(ax, rθ .* cos.(θ), rθ .* sin.(θ); color=:grey, linestyle=:dash, label="Exact")
     scatter!(ax, [0], [0]; color=:orange, markersize=15, label="Central Body")
     scatter!(ax, [r0[1]], [r0[2]]; color=:red, label="Start")
+
+    R = norm.(traj.r)
+    println(nameof(typeof(method)))
+    for i in 2:length(R)-1
+        if R[i] > R[i-1] && R[i] > R[i+1]
+            r, v = traj.r[i], traj.v[i]
+            orbit_size = -μ / ( 2 * energy(r, v, μ))
+            ev = eccentricity_vector(r,v,μ)
+            angle = atand(ev[2], ev[1])
+            println(" a = ", round(orbit_size, digits=4), "     angle = ", round(angle, digits=2), " degrees")
+        end
+    end
+
+    E_end = energy(traj.r[end], traj.v[end], μ)
+    println("Final Energy = ", round(E_end, digits=4), E_end < 0 ? "    (bound)" : "    (escaped)")
+
 end
 
 Legend(fig[2,3], axes[1]; tellwidth=false)
